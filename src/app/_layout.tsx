@@ -9,7 +9,15 @@ export default function RootLayout() {
             databaseName="expenseTracker.db"
             onInit={initializeDatabase}
         >
-            <Stack screenOptions={{ headerShown: false }} />
+            <Stack>
+                <Stack.Screen
+                    name="index"
+                    options={{
+                        title: 'Expense Tracker',
+                        headerShown: true,
+                    }}
+                />
+            </Stack>
         </SQLiteProvider>
     );
 }

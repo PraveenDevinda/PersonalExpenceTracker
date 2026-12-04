@@ -177,12 +177,6 @@ export default function ExpenseTrackerScreen() {
 
         <View style={styles.container}>
 
-            {/* Header */}
-            <View style={styles.header}>
-                <Text style={styles.headerTitle}>Expense Tracker</Text>
-                <Text style={styles.headerIcon}>⚙</Text>
-            </View>
-
             {/* Summary Card */}
             <View style={styles.summaryCard}>
 
@@ -296,10 +290,8 @@ export default function ExpenseTrackerScreen() {
             {/* Category Filters */}
             <View style={styles.filterContainer}>
 
-                <ScrollView
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                >
+                <View style={{ flexDirection: 'row', gap: 5 }}>
+                
 
                     {FILTER_OPTIONS.map((filter) => (
 
@@ -326,7 +318,7 @@ export default function ExpenseTrackerScreen() {
 
                     ))}
 
-                </ScrollView>
+                </View>
 
             </View>
 
@@ -403,34 +395,9 @@ const styles = StyleSheet.create({
         paddingTop: 35,
     },
 
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 12,
-    },
-
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '600',
-        color: '#222222',
-    },
-
-    headerIcon: {
-        fontSize: 21,
-        color: '#FFFFFF',
-        backgroundColor: '#B8BDC4',
-        width: 32,
-        height: 32,
-        textAlign: 'center',
-        textAlignVertical: 'center',
-        borderRadius: 20,
-        overflow: 'hidden',
-    },
-
     summaryCard: {
         backgroundColor: '#202B40',
-        padding: 14,
+        padding: 18,
         borderRadius: 10,
         marginBottom: 14,
     },
@@ -448,7 +415,12 @@ const styles = StyleSheet.create({
     },
 
     form: {
-        marginBottom: 12,
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
     },
 
     formTitle: {
@@ -463,7 +435,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: '#E6E7EB',
         borderRadius: 7,
-        height: 36,
+        height: 40,
         paddingHorizontal: 10,
         fontSize: 12,
         marginBottom: 7,
@@ -473,13 +445,16 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         gap: 6,
         marginBottom: 8,
+        justifyContent: 'space-between',
     },
 
     chip: {
         backgroundColor: '#E5E7EB',
         paddingHorizontal: 11,
-        paddingVertical: 5,
+        paddingVertical: 8,
         borderRadius: 15,
+        flex: 1,
+        alignItems: 'center',
     },
 
     chipActive: {
@@ -487,7 +462,7 @@ const styles = StyleSheet.create({
     },
 
     chipText: {
-        fontSize: 10,
+        fontSize: 10    ,
         color: '#333333',
     },
 
@@ -532,7 +507,7 @@ const styles = StyleSheet.create({
     },
 
     searchInput: {
-        height: 35,
+        height: 40,
         backgroundColor: '#FFFFFF',
         borderWidth: 1,
         borderColor: '#E5E7EB',
@@ -543,31 +518,30 @@ const styles = StyleSheet.create({
     },
 
     filterContainer: {
-        marginBottom: 10,
-    },
+    marginBottom: 10,
+},
 
-    filterChip: {
-        backgroundColor: '#E5E7EB',
-        paddingHorizontal: 11,
-        paddingVertical: 5,
-        borderRadius: 15,
-        marginRight: 6,
-    },
+filterChip: {
+    flex: 1,
+    backgroundColor: '#E5E7EB',
+    paddingVertical: 8,
+    borderRadius: 15,
+    alignItems: 'center',
+},
 
-    filterChipActive: {
-        backgroundColor: '#172033',
-    },
+filterChipActive: {
+    backgroundColor: '#172033',
+},
 
-    filterText: {
-        color: '#333333',
-        fontSize: 10,
-    },
+filterText: {
+    color: '#333333',
+    fontSize: 10,
+},
 
-    filterTextActive: {
-        color: '#FFFFFF',
-        fontWeight: 'bold',
-    },
-
+filterTextActive: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+},
     listContent: {
         paddingBottom: 20,
     },
@@ -592,7 +566,8 @@ const styles = StyleSheet.create({
     },
 
     cardEditing: {
-        borderColor: '#2563EB',
+        backgroundColor: '#ECFDF5',
+        borderColor: '#059669',
         borderWidth: 1.5,
     },
 
